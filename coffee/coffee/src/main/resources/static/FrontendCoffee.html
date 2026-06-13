@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Kadai!!!</title>
+    <style>
+        html {
+            height: 100vh;           /* Forces the screen to take up full height */
+            display: flex;           /* Activates flexbox alignment tools */
+            justify-content: center; /* Centers the body horizontally */
+            align-items: center;     /* Centers the body vertically */
+            margin: 0;               /* Removes default browser edge spacing */
+            background-color: #eee;  /* Optional: background color for the page */
+        }
+
+        /* 2. Style your box (body) */
+        body {
+            width: 300px;            /* Gives your box a specific width */
+            height: 200px;           /* Gives your box a specific height */
+            background-color: white; /* Makes the box stand out */
+            border: 1px solid #000;  /* Outlines the box edges */
+            margin: 0;               /* Prevents flex calculations from breaking */
+        }
+    </style>
+</head>
+<body>
+<form id="formc">
+    ENTER THE ORDER YOU WANT: <input type="text" id="od">
+    <button type="submit">PLACE ORDER!</button>
+</form>
+<ol id="listc"></ol>
+
+<script>
+    const form=document.getElementById("formc");
+    const list=document.getElementById("listc");
+    fetch("/coffee")
+    .then(res=>res.json())
+    .then(data=> data.forEach(h=>orderCoffee(h)));
+    form.addEventListener("submit",e=>
+    {
+        e.preventDefault();
+        const c={
+            order:document.getElementById("od").value
+
+        };
+        fetch(`/coffee/${c.order}`,
+            {
+               method:"POST",
+
+            })
+            .then(res=>res.text())
+            .then(h=>orderCoffee(c.order));
+        form.reset();
+
+    });
+    function orderCoffee(c)
+    {
+        const li=document.createElement("li");
+        li.textContent=c;
+        list.appendChild(li);
+    }
+</script>
+
+</body>
+</html>
